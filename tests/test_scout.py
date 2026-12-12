@@ -30,7 +30,7 @@ def test_calm_pool_no_findings():
 
 
 def test_volume_churn():
-    f = evaluate(pool(volume={"h1": 0, "h24": 4_000_000}), NOW)
+    f = evaluate(pool(volume={"h1": 0, "h24": 6_000_000}), NOW)
     assert "R1-volume-churn" in rules(f)
 
 
@@ -51,7 +51,7 @@ def test_fdv_vs_liquidity():
 
 def test_new_pool_churn():
     f = evaluate(pool(created_at="2026-12-12T11:00:00Z", reserve_usd=5_000,
-                      volume={"h1": 9_000, "h24": 9_000}), NOW)
+                      volume={"h1": 12_000, "h24": 12_000}), NOW)
     assert "R5-new-pool-churn" in rules(f)
 
 
